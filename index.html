@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROB RUN 外挂（全功能版）— GTA V 在线模式</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #0a0e17; color: #e6edf3; line-height: 1.6; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+header { text-align: center; padding: 60px 20px 40px; background: linear-gradient(135deg, #0d1526 0%, #131c30 100%); border-bottom: 1px solid #1f2a3d; }
+.badge { display: inline-block; background: #1a3a2a; color: #3fb950; padding: 4px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; border: 1px solid #238636; }
+h1 { font-size: 2.4em; margin-bottom: 12px; background: linear-gradient(90deg, #58a6ff, #79c0ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.subtitle { color: #8b949e; font-size: 1.1em; }
+.stats { display: flex; justify-content: center; gap: 40px; margin-top: 30px; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat-num { font-size: 1.8em; color: #3fb950; font-weight: bold; }
+.stat-label { color: #8b949e; font-size: 13px; }
+section { padding: 45px 0; }
+h2 { font-size: 1.6em; margin-bottom: 24px; padding-left: 14px; border-left: 4px solid #58a6ff; }
+.video-wrap { position: relative; width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.5); background: #000; }
+video { width: 100%; display: block; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.feature { background: #111827; border: 1px solid #1f2a3d; border-radius: 10px; padding: 22px; transition: transform .2s, border-color .2s; }
+.feature:hover { transform: translateY(-3px); border-color: #58a6ff; }
+.feature h3 { color: #58a6ff; margin-bottom: 8px; font-size: 1.15em; }
+.feature p { color: #b1bac4; font-size: 14px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.gallery figure { background: #111827; border: 1px solid #1f2a3d; border-radius: 10px; overflow: hidden; }
+.gallery img { width: 100%; display: block; cursor: pointer; transition: transform .3s; }
+.gallery img:hover { transform: scale(1.03); }
+.gallery figcaption { padding: 10px 14px; color: #8b949e; font-size: 13px; text-align: center; }
+.cta { background: linear-gradient(135deg, #132030 0%, #0f1a2a 100%); border: 1px solid #238636; border-radius: 14px; padding: 40px; text-align: center; margin: 20px 0; }
+.cta h2 { border: none; padding: 0; margin-bottom: 16px; }
+.telegram { display: inline-block; background: #238636; color: #fff; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-size: 1.2em; font-weight: bold; margin: 16px 0; }
+.telegram:hover { background: #2ea043; }
+.pay { color: #8b949e; font-size: 14px; }
+.tech { background: #111827; border: 1px solid #1f2a3d; border-radius: 10px; padding: 24px; }
+.tech li { margin: 8px 0 8px 20px; color: #b1bac4; }
+footer { text-align: center; padding: 30px; color: #6e7681; font-size: 13px; border-top: 1px solid #1f2a3d; }
+.lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 100; align-items: center; justify-content: center; cursor: pointer; }
+.lightbox.active { display: flex; }
+.lightbox img { max-width: 95%; max-height: 95%; }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="badge">🟢 稳定 · 隐蔽 · 全功能</div>
+    <h1>ROB RUN 外挂（全功能版）</h1>
+    <p class="subtitle">GTA V 在线模式 · 玩家 ESP · 内存锁定自瞄 · 情报雷达 · 物品载具 ESP</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">稳定运行</div></div>
+      <div class="stat"><div class="stat-num">6ms</div><div class="stat-label">自瞄延迟</div></div>
+      <div class="stat"><div class="stat-num">200m</div><div class="stat-label">雷达范围</div></div>
+      <div class="stat"><div class="stat-num">1小时</div><div class="stat-label">免费体验</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="container">
+  <h2>🎬 实机效果演示</h2>
+  <div class="video-wrap">
+    <video controls poster="menu-ui.png">
+      <source src="gameplay.mp4" type="video/mp4">
+      你的浏览器不支持视频播放。
+    </video>
+  </div>
+</section>
+
+<section class="container">
+  <h2>⚡ 核心功能</h2>
+  <div class="features">
+    <div class="feature"><h3>👁 玩家 ESP</h3><p>方框 / 骨骼 / 真实头部 / 名字 / 距离 / 血量，全场目标一目了然。</p></div>
+    <div class="feature"><h3>🎯 内存锁定自瞄</h3><p>头部锁定，6ms 延迟，无后坐力，右键触发，命中稳定。</p></div>
+    <div class="feature"><h3>📡 情报雷达</h3><p>200m 范围，屏幕边缘指示，载具实时显示，掌握全场动向。</p></div>
+    <div class="feature"><h3>📦 物品与载具 ESP</h3><p>容器、物品价值、300m 载具标记，搜刮效率拉满。</p></div>
+  </div>
+</section>
+
+<section class="container">
+  <h2>📸 菜单与设置截图</h2>
+  <div class="gallery">
+    <figure><img src="menu-esp.png" alt="玩家 ESP 设置" onclick="zoom(this.src)"><figcaption>玩家 ESP 设置</figcaption></figure>
+    <figure><img src="menu-aimbot.png" alt="自瞄设置" onclick="zoom(this.src)"><figcaption>自瞄参数配置</figcaption></figure>
+    <figure><img src="menu-loot.png" alt="物品 ESP 设置" onclick="zoom(this.src)"><figcaption>物品与载具 ESP</figcaption></figure>
+    <figure><img src="menu-ui.png" alt="实机画面" onclick="zoom(this.src)"><figcaption>实机画面效果</figcaption></figure>
+  </div>
+</section>
+
+<section class="container">
+  <h2>🔧 技术特点</h2>
+  <ul class="tech">
+    <li>内存读取核心 + 内置驱动，无外部模块</li>
+    <li>一机一包，绑定设备，独立配置</li>
+    <li>在线适配，游戏更新后远程同步</li>
+    <li>一键启动，持续更新维护</li>
+    <li>热键：F8 刷新绘制 / HOME 菜单 / END 退出</li>
+  </ul>
+</section>
+
+<section class="container">
+  <div class="cta">
+    <h2>💬 立即获取 · 1 小时免费体验</h2>
+    <p>零风险测试完整功能，满意后再决定。</p>
+    <a class="telegram" href="https://t.me/zijieneihe" target="_blank">Telegram: @zijieneihe</a>
+    <p class="pay">支持 USDT / PayPal / elite*gold · 付款后即时交付</p>
+  </div>
+</section>
+
+<footer>本项目仅供技术研究与个人学习使用，使用者需自行承担使用后果。</footer>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('active')"><img id="lightbox-img" src=""></div>
+<script>
+function zoom(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('active'); }
+</script>
+</body>
+</html>
