@@ -3,11 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROB RUN 外挂（全功能版）— GTA V 在线模式</title>
+<title>ROB RUN — GTA V 全功能辅助工具</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #0a0e17; color: #e6edf3; line-height: 1.6; }
 .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid #1f2a3d; }
+.nav .logo { font-weight: bold; font-size: 1.2em; color: #58a6ff; }
+.lang-btn { background: #161b22; border: 1px solid #30363d; color: #c9d1d9; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.lang-btn:hover { border-color: #58a6ff; color: #58a6ff; }
 header { text-align: center; padding: 60px 20px 40px; background: linear-gradient(135deg, #0d1526 0%, #131c30 100%); border-bottom: 1px solid #1f2a3d; }
 .badge { display: inline-block; background: #1a3a2a; color: #3fb950; padding: 4px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; border: 1px solid #238636; }
 h1 { font-size: 2.4em; margin-bottom: 12px; background: linear-gradient(90deg, #58a6ff, #79c0ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -32,9 +36,10 @@ video { width: 100%; display: block; }
 .gallery figcaption { padding: 10px 14px; color: #8b949e; font-size: 13px; text-align: center; }
 .cta { background: linear-gradient(135deg, #132030 0%, #0f1a2a 100%); border: 1px solid #238636; border-radius: 14px; padding: 40px; text-align: center; margin: 20px 0; }
 .cta h2 { border: none; padding: 0; margin-bottom: 16px; }
-.telegram { display: inline-block; background: #238636; color: #fff; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-size: 1.2em; font-weight: bold; margin: 16px 0; }
-.telegram:hover { background: #2ea043; }
-.pay { color: #8b949e; font-size: 14px; }
+.cta p { color: #b1bac4; margin-bottom: 20px; }
+.tg-btn { display: inline-block; background: #238636; color: #fff; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-size: 1.15em; font-weight: bold; margin: 8px 0; }
+.tg-btn:hover { background: #2ea043; }
+.qq-line { color: #8b949e; font-size: 15px; margin-top: 12px; }
 .tech { background: #111827; border: 1px solid #1f2a3d; border-radius: 10px; padding: 24px; }
 .tech li { margin: 8px 0 8px 20px; color: #b1bac4; }
 footer { text-align: center; padding: 30px; color: #6e7681; font-size: 13px; border-top: 1px solid #1f2a3d; }
@@ -44,75 +49,93 @@ footer { text-align: center; padding: 30px; color: #6e7681; font-size: 13px; bor
 </style>
 </head>
 <body>
+<div class="container">
+  <nav class="nav">
+    <div class="logo">ROB RUN</div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+  </nav>
+</div>
+
 <header>
   <div class="container">
-    <div class="badge">🟢 稳定 · 隐蔽 · 全功能</div>
-    <h1>ROB RUN 外挂（全功能版）</h1>
-    <p class="subtitle">GTA V 在线模式 · 玩家 ESP · 内存锁定自瞄 · 情报雷达 · 物品载具 ESP</p>
+    <div class="badge" data-zh="🟢 稳定 · 隐蔽 · 全功能" data-en="🟢 Stable · Undetected · Full Featured">🟢 稳定 · 隐蔽 · 全功能</div>
+    <h1>ROB RUN</h1>
+    <p class="subtitle" data-zh="GTA V 在线模式 · 全功能辅助工具" data-en="GTA V Online · Full-Featured Utility Tool">GTA V 在线模式 · 全功能辅助工具</p>
     <div class="stats">
-      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">稳定运行</div></div>
-      <div class="stat"><div class="stat-num">6ms</div><div class="stat-label">自瞄延迟</div></div>
-      <div class="stat"><div class="stat-num">200m</div><div class="stat-label">雷达范围</div></div>
-      <div class="stat"><div class="stat-num">1小时</div><div class="stat-label">免费体验</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label" data-zh="稳定运行" data-en="Stable Runtime">稳定运行</div></div>
+      <div class="stat"><div class="stat-num">6ms</div><div class="stat-label" data-zh="自瞄延迟" data-en="Aim Lock Delay">自瞄延迟</div></div>
+      <div class="stat"><div class="stat-num">200m</div><div class="stat-label" data-zh="雷达范围" data-en="Radar Range">雷达范围</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label" data-zh="持续更新" data-en="Continuous Updates">持续更新</div></div>
     </div>
   </div>
 </header>
 
 <section class="container">
-  <h2>🎬 实机效果演示</h2>
+  <h2 data-zh="🎬 实机效果演示" data-en="🎬 Live Gameplay Demo">🎬 实机效果演示</h2>
   <div class="video-wrap">
     <video controls poster="menu-ui.png">
       <source src="gameplay.mp4" type="video/mp4">
-      你的浏览器不支持视频播放。
+      <span data-zh="你的浏览器不支持视频播放。" data-en="Your browser does not support video playback.">你的浏览器不支持视频播放。</span>
     </video>
   </div>
 </section>
 
 <section class="container">
-  <h2>⚡ 核心功能</h2>
+  <h2 data-zh="⚡ 功能描述" data-en="⚡ Feature Overview">⚡ 功能描述</h2>
   <div class="features">
-    <div class="feature"><h3>👁 玩家 ESP</h3><p>方框 / 骨骼 / 真实头部 / 名字 / 距离 / 血量，全场目标一目了然。</p></div>
-    <div class="feature"><h3>🎯 内存锁定自瞄</h3><p>头部锁定，6ms 延迟，无后坐力，右键触发，命中稳定。</p></div>
-    <div class="feature"><h3>📡 情报雷达</h3><p>200m 范围，屏幕边缘指示，载具实时显示，掌握全场动向。</p></div>
-    <div class="feature"><h3>📦 物品与载具 ESP</h3><p>容器、物品价值、300m 载具标记，搜刮效率拉满。</p></div>
+    <div class="feature"><h3 data-zh="👁 玩家 ESP" data-en="👁 Player ESP">👁 玩家 ESP</h3><p data-zh="方框 / 骨骼 / 真实头部 / 名字 / 距离 / 血量，全场目标一目了然。" data-en="Boxes, skeleton, real head, name, distance and health — every target at a glance.">方框 / 骨骼 / 真实头部 / 名字 / 距离 / 血量，全场目标一目了然。</p></div>
+    <div class="feature"><h3 data-zh="🎯 内存锁定自瞄" data-en="🎯 Memory-Lock Aimbot">🎯 内存锁定自瞄</h3><p data-zh="头部锁定，6ms 延迟，无后坐力，右键触发，命中稳定。" data-en="Head lock, 6ms delay, no recoil, right-click trigger, consistent hits.">头部锁定，6ms 延迟，无后坐力，右键触发，命中稳定。</p></div>
+    <div class="feature"><h3 data-zh="📡 情报雷达" data-en="📡 Intel Radar">📡 情报雷达</h3><p data-zh="200m 范围，屏幕边缘指示，载具实时显示，掌握全场动向。" data-en="200m range, screen-edge indicators, live vehicle display — full situational awareness.">200m 范围，屏幕边缘指示，载具实时显示，掌握全场动向。</p></div>
+    <div class="feature"><h3 data-zh="📦 物品与载具 ESP" data-en="📦 Loot & Vehicle ESP">📦 物品与载具 ESP</h3><p data-zh="容器、物品价值、300m 载具标记，搜刮效率拉满。" data-en="Containers, item values, 300m vehicle markers — maximize your loot efficiency.">容器、物品价值、300m 载具标记，搜刮效率拉满。</p></div>
   </div>
 </section>
 
 <section class="container">
-  <h2>📸 菜单与设置截图</h2>
+  <h2 data-zh="📸 菜单与设置截图" data-en="📸 Menu & Settings Screenshots">📸 菜单与设置截图</h2>
   <div class="gallery">
-    <figure><img src="menu-esp.png" alt="玩家 ESP 设置" onclick="zoom(this.src)"><figcaption>玩家 ESP 设置</figcaption></figure>
-    <figure><img src="menu-aimbot.png" alt="自瞄设置" onclick="zoom(this.src)"><figcaption>自瞄参数配置</figcaption></figure>
-    <figure><img src="menu-loot.png" alt="物品 ESP 设置" onclick="zoom(this.src)"><figcaption>物品与载具 ESP</figcaption></figure>
-    <figure><img src="menu-ui.png" alt="实机画面" onclick="zoom(this.src)"><figcaption>实机画面效果</figcaption></figure>
+    <figure><img src="menu-esp.png" alt="Player ESP menu" onclick="zoom(this.src)"><figcaption data-zh="玩家 ESP 设置" data-en="Player ESP Settings">玩家 ESP 设置</figcaption></figure>
+    <figure><img src="menu-aimbot.png" alt="Aimbot settings" onclick="zoom(this.src)"><figcaption data-zh="自瞄参数配置" data-en="Aimbot Configuration">自瞄参数配置</figcaption></figure>
+    <figure><img src="menu-loot.png" alt="Loot ESP settings" onclick="zoom(this.src)"><figcaption data-zh="物品与载具 ESP" data-en="Loot & Vehicle ESP">物品与载具 ESP</figcaption></figure>
+    <figure><img src="menu-ui.png" alt="In-game view" onclick="zoom(this.src)"><figcaption data-zh="实机画面效果" data-en="In-Game View">实机画面效果</figcaption></figure>
   </div>
 </section>
 
 <section class="container">
-  <h2>🔧 技术特点</h2>
+  <h2 data-zh="🔧 技术特点" data-en="🔧 Technical Highlights">🔧 技术特点</h2>
   <ul class="tech">
-    <li>内存读取核心 + 内置驱动，无外部模块</li>
-    <li>一机一包，绑定设备，独立配置</li>
-    <li>在线适配，游戏更新后远程同步</li>
-    <li>一键启动，持续更新维护</li>
-    <li>热键：F8 刷新绘制 / HOME 菜单 / END 退出</li>
+    <li data-zh="内存读取核心 + 内置驱动，无外部模块" data-en="Memory-read core + built-in driver, no external modules">内存读取核心 + 内置驱动，无外部模块</li>
+    <li data-zh="一机一包，绑定设备，独立配置" data-en="One machine, one package — device-bound, independent config">一机一包，绑定设备，独立配置</li>
+    <li data-zh="在线适配，游戏更新后远程同步" data-en="Online adaptation, remote sync after game updates">在线适配，游戏更新后远程同步</li>
+    <li data-zh="一键启动，持续更新维护" data-en="One-click launch, continuous updates and maintenance">一键启动，持续更新维护</li>
+    <li data-zh="热键：F8 刷新绘制 / HOME 菜单 / END 退出" data-en="Hotkeys: F8 refresh / HOME menu / END exit">热键：F8 刷新绘制 / HOME 菜单 / END 退出</li>
   </ul>
 </section>
 
 <section class="container">
   <div class="cta">
-    <h2>💬 加入我们 · 1 小时免费体验</h2>
-    <p>零风险测试完整功能，满意后再决定。</p>
-    <a class="telegram" href="https://t.me/skjhpc" target="_blank">TG 频道：https://t.me/skjhpc</a>
-    <p class="pay">交流群：861978529</p>
+    <h2 data-zh="要玩就玩全套的，进来聊。" data-en="Go all in. Come talk.">要玩就玩全套的，进来聊。</h2>
+    <p data-zh="全功能版，功能齐、版本稳、更新勤。值不值，进来自己判断。" data-en="Full version: complete features, stable builds, frequent updates. Judge for yourself.">全功能版，功能齐、版本稳、更新勤。值不值，进来自己判断。</p>
+    <a class="tg-btn" href="https://t.me/skjhpc" target="_blank" data-zh="加入 TG 频道" data-en="Join TG Channel">加入 TG 频道</a>
+    <p class="qq-line" data-zh="细节在群里聊：861978529" data-en="More details in group: 861978529">细节在群里聊：861978529</p>
   </div>
 </section>
 
-<footer>本项目仅供技术研究与个人学习使用，使用者需自行承担使用后果。</footer>
+<footer data-zh="本项目仅供技术研究与个人学习使用，使用者需自行承担使用后果。" data-en="For technical research and personal study only. Users assume all responsibility for use.">本项目仅供技术研究与个人学习使用，使用者需自行承担使用后果。</footer>
 
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')"><img id="lightbox-img" src=""></div>
 <script>
 function zoom(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('active'); }
+
+var isEN = false;
+function toggleLang() {
+  isEN = !isEN;
+  var btn = document.getElementById('langBtn');
+  btn.textContent = isEN ? '中文' : 'EN';
+  document.documentElement.lang = isEN ? 'en' : 'zh-CN';
+  document.querySelectorAll('[data-zh]').forEach(function(el) {
+    el.textContent = isEN ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+  });
+}
 </script>
 </body>
 </html>
