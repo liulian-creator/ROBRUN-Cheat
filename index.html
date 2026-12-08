@@ -3,140 +3,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROB RUN — GTA V 全功能辅助工具</title>
+<title>ROB RUN — 全功能辅助工具</title>
+<meta name="description" content="ROB RUN 全功能辅助工具：玩家 ESP、内存锁定自瞄、情报雷达、外部读写、宿主寄生。稳定、隐蔽、持续更新。">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #0a0e17; color: #e6edf3; line-height: 1.6; }
-.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
-.nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid #1f2a3d; }
-.nav .logo { font-weight: bold; font-size: 1.2em; color: #58a6ff; }
-.lang-btn { background: #161b22; border: 1px solid #30363d; color: #c9d1d9; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-.lang-btn:hover { border-color: #58a6ff; color: #58a6ff; }
-header { text-align: center; padding: 60px 20px 40px; background: linear-gradient(135deg, #0d1526 0%, #131c30 100%); border-bottom: 1px solid #1f2a3d; }
-.badge { display: inline-block; background: #1a3a2a; color: #3fb950; padding: 4px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; border: 1px solid #238636; }
-h1 { font-size: 2.4em; margin-bottom: 12px; background: linear-gradient(90deg, #58a6ff, #79c0ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.subtitle { color: #8b949e; font-size: 1.1em; }
-.stats { display: flex; justify-content: center; gap: 40px; margin-top: 30px; flex-wrap: wrap; }
-.stat { text-align: center; }
-.stat-num { font-size: 1.8em; color: #3fb950; font-weight: bold; }
-.stat-label { color: #8b949e; font-size: 13px; }
-section { padding: 45px 0; }
-h2 { font-size: 1.6em; margin-bottom: 24px; padding-left: 14px; border-left: 4px solid #58a6ff; }
-.video-wrap { position: relative; width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.5); background: #000; }
-video { width: 100%; display: block; }
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-.feature { background: #111827; border: 1px solid #1f2a3d; border-radius: 10px; padding: 22px; transition: transform .2s, border-color .2s; }
-.feature:hover { transform: translateY(-3px); border-color: #58a6ff; }
-.feature h3 { color: #58a6ff; margin-bottom: 8px; font-size: 1.15em; }
-.feature p { color: #b1bac4; font-size: 14px; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-.gallery figure { background: #111827; border: 1px solid #1f2a3d; border-radius: 10px; overflow: hidden; }
-.gallery img { width: 100%; display: block; cursor: pointer; transition: transform .3s; }
-.gallery img:hover { transform: scale(1.03); }
-.gallery figcaption { padding: 10px 14px; color: #8b949e; font-size: 13px; text-align: center; }
-.cta { background: linear-gradient(135deg, #132030 0%, #0f1a2a 100%); border: 1px solid #238636; border-radius: 14px; padding: 40px; text-align: center; margin: 20px 0; }
-.cta h2 { border: none; padding: 0; margin-bottom: 16px; }
-.cta p { color: #b1bac4; margin-bottom: 20px; }
-.tg-btn { display: inline-block; background: #238636; color: #fff; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-size: 1.15em; font-weight: bold; margin: 8px 0; }
-.tg-btn:hover { background: #2ea043; }
-.qq-line { color: #8b949e; font-size: 15px; margin-top: 12px; }
-.tech { background: #111827; border: 1px solid #1f2a3d; border-radius: 10px; padding: 24px; }
-.tech li { margin: 8px 0 8px 20px; color: #b1bac4; }
-footer { text-align: center; padding: 30px; color: #6e7681; font-size: 13px; border-top: 1px solid #1f2a3d; }
-.lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 100; align-items: center; justify-content: center; cursor: pointer; }
-.lightbox.active { display: flex; }
-.lightbox img { max-width: 95%; max-height: 95%; }
+:root{
+  --bg:#070b12; --panel:#0f1624; --panel2:#131d2e; --line:#1f2c42;
+  --txt:#e8eef7; --muted:#8b9bb4; --blue:#4da3ff; --cyan:#39d3ff; --green:#3fb950;
+  --glow:0 0 40px rgba(77,163,255,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---- 顶部导航 ---- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,11,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15em;letter-spacing:.5px}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.lang-btn{background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:6px 16px;border-radius:20px;cursor:pointer;font-size:13px;transition:.2s}
+.lang-btn:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:700px){.nav-links{display:none}}
+
+/* ---- Hero ---- */
+.hero{position:relative;padding:90px 0 70px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#132744 0%,#0a1120 45%,var(--bg) 100%);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(77,163,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(77,163,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+.hero .wrap{position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(63,185,80,.1);border:1px solid rgba(63,185,80,.35);color:var(--green);padding:7px 18px;border-radius:30px;font-size:13px;margin-bottom:26px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hero h1{font-size:clamp(2.8em,7vw,4.6em);line-height:1.1;font-weight:900;letter-spacing:-2px;margin-bottom:18px;background:linear-gradient(120deg,#fff 10%,var(--blue) 55%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 24px rgba(77,163,255,.25))}
+.hero .lede{font-size:1.15em;color:var(--muted);max-width:640px;margin:0 auto 36px}
+.btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{padding:14px 30px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#2d7fd6);color:#fff;box-shadow:0 8px 28px rgba(77,163,255,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(77,163,255,.45)}
+.btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px;max-width:760px;margin-left:auto;margin-right:auto}
+.stat{background:rgba(15,22,36,.7);border:1px solid var(--line);border-radius:14px;padding:22px 10px;backdrop-filter:blur(8px)}
+.stat-num{font-size:2em;font-weight:800;color:var(--cyan);line-height:1}
+.stat-label{color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- 区块通用 ---- */
+section{padding:80px 0}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-tag{display:inline-block;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.sec-head h2{font-size:2.2em;font-weight:800;letter-spacing:-.5px}
+.sec-head p{color:var(--muted);margin-top:12px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+/* ---- 视频 ---- */
+.video-box{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5),var(--glow);background:#000}
+video{width:100%;display:block}
+
+/* ---- 功能卡片 ---- */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.feature{position:relative;background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:28px;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.feature:before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));opacity:0;transition:opacity .25s}
+.feature:hover{transform:translateY(-6px);border-color:rgba(77,163,255,.5);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.feature:hover:before{opacity:1}
+.f-icon{width:46px;height:46px;border-radius:12px;background:rgba(77,163,255,.1);border:1px solid rgba(77,163,255,.25);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.feature h3{font-size:1.15em;margin-bottom:8px}
+.feature p{color:var(--muted);font-size:14px}
+
+/* ---- 技术条 ---- */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tech-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;gap:12px;align-items:flex-start}
+.tech-item span{color:var(--green);font-weight:800}
+.tech-item p{color:var(--muted);font-size:14px}
+
+/* ---- 画廊 ---- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.gallery figure{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .25s,border-color .25s}
+.gallery figure:hover{transform:translateY(-4px);border-color:var(--blue)}
+.gallery img{width:100%;display:block;cursor:zoom-in;aspect-ratio:16/10;object-fit:cover}
+.gallery figcaption{padding:12px 16px;color:var(--muted);font-size:13px;text-align:center}
+
+/* ---- CTA ---- */
+.cta{position:relative;text-align:center;padding:64px 32px;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,rgba(77,163,255,.14),transparent 70%),linear-gradient(145deg,#101c30,#0b1424);border:1px solid rgba(77,163,255,.25);box-shadow:var(--glow)}
+.cta h2{font-size:2em;margin-bottom:14px}
+.cta p{color:var(--muted);max-width:560px;margin:0 auto 28px}
+.contact-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.contact-card{background:rgba(7,11,18,.6);border:1px solid var(--line);border-radius:12px;padding:18px 26px;min-width:220px}
+.contact-card .k{color:var(--muted);font-size:12px;margin-bottom:6px}
+.contact-card .v{font-size:1.1em;font-weight:700;color:var(--cyan)}
+
+/* ---- 页脚 ---- */
+footer{padding:40px 0;text-align:center;color:#5a6a82;font-size:13px;border-top:1px solid var(--line)}
+footer .f-brand{color:var(--txt);font-weight:800;margin-bottom:8px}
+
+/* ---- 灯箱 ---- */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;align-items:center;justify-content:center;cursor:zoom-out;padding:20px}
+.lightbox.active{display:flex}
+.lightbox img{max-width:96%;max-height:92%;border-radius:8px}
+
+/* ---- 滚动动画 ---- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.on{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<div class="container">
-  <nav class="nav">
-    <div class="logo">ROB RUN</div>
+
+<nav class="nav"><div class="nav-in">
+  <div class="brand"><i></i> ROB RUN</div>
+  <div class="nav-links">
+    <a href="#demo" data-zh="演示" data-en="Demo">演示</a>
+    <a href="#features" data-zh="功能" data-en="Features">功能</a>
+    <a href="#gallery" data-zh="截图" data-en="Gallery">截图</a>
+    <a href="#contact" data-zh="获取" data-en="Get It">获取</a>
     <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
-  </nav>
-</div>
-
-<header>
-  <div class="container">
-    <div class="badge" data-zh="🟢 稳定 · 隐蔽 · 全功能" data-en="🟢 Stable · Undetected · Full Featured">🟢 稳定 · 隐蔽 · 全功能</div>
-    <h1>ROB RUN</h1>
-    <p class="subtitle" data-zh="全功能辅助工具 · 稳定 · 隐蔽 · 持续进化" data-en="Full-Featured Utility Tool · Stable · Undetected · Constantly Evolving">全功能辅助工具 · 稳定 · 隐蔽 · 持续进化</p>
-    <div class="stats">
-      <div class="stat"><div class="stat-num">100%</div><div class="stat-label" data-zh="稳定运行" data-en="Stable Runtime">稳定运行</div></div>
-      <div class="stat"><div class="stat-num">6ms</div><div class="stat-label" data-zh="自瞄延迟" data-en="Aim Lock Delay">自瞄延迟</div></div>
-      <div class="stat"><div class="stat-num">200m</div><div class="stat-label" data-zh="雷达范围" data-en="Radar Range">雷达范围</div></div>
-      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label" data-zh="持续更新" data-en="Continuous Updates">持续更新</div></div>
-    </div>
   </div>
-</header>
+  <button class="lang-btn" id="langBtnM" onclick="toggleLang()" style="display:none">EN</button>
+</div></nav>
 
-<section class="container">
-  <h2 data-zh="🎬 实机效果演示" data-en="🎬 Live Gameplay Demo">🎬 实机效果演示</h2>
-  <div class="video-wrap">
-    <video controls poster="menu-ui.png">
-      <source src="gameplay.mp4" type="video/mp4">
-      <span data-zh="你的浏览器不支持视频播放。" data-en="Your browser does not support video playback.">你的浏览器不支持视频播放。</span>
-    </video>
+<header class="hero"><div class="wrap">
+  <div class="pill"><i></i><span data-zh="稳定 · 隐蔽 · 全功能 · 持续进化" data-en="Stable · Undetected · Full-Featured · Evolving">稳定 · 隐蔽 · 全功能 · 持续进化</span></div>
+  <h1>ROB RUN</h1>
+  <p class="lede" data-zh="全功能辅助工具。稳定、隐蔽、持续更新。要玩就玩全套的。" data-en="A full-featured utility tool. Stable, undetected, constantly updated. Go all in.">全功能辅助工具。稳定、隐蔽、持续更新。要玩就玩全套的。</p>
+  <div class="btn-row">
+    <a href="#demo" class="btn btn-primary" data-zh="▶ 观看演示" data-en="▶ Watch Demo">▶ 观看演示</a>
+    <a href="#contact" class="btn btn-ghost" data-zh="💬 获取方式" data-en="💬 Get It">💬 获取方式</a>
   </div>
-</section>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label" data-zh="稳定运行" data-en="Stable Runtime">稳定运行</div></div>
+    <div class="stat"><div class="stat-num">6ms</div><div class="stat-label" data-zh="自瞄延迟" data-en="Aim Lock Delay">自瞄延迟</div></div>
+    <div class="stat"><div class="stat-num">200m</div><div class="stat-label" data-zh="雷达范围" data-en="Radar Range">雷达范围</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label" data-zh="持续更新" data-en="Updates">持续更新</div></div>
+  </div>
+</div></header>
 
-<section class="container">
-  <h2 data-zh="⚡ 功能描述" data-en="⚡ Feature Overview">⚡ 功能描述</h2>
+<div class="divider"></div>
+
+<section id="demo"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-tag" data-zh="实机演示" data-en="LIVE DEMO">实机演示</div><h2 data-zh="看它怎么干活" data-en="See It In Action">看它怎么干活</h2><p data-zh="45 秒实机录像，功能一镜到底" data-en="45 seconds of real gameplay, every feature in one take">45 秒实机录像，功能一镜到底</p></div>
+  <div class="video-box reveal"><video controls poster="menu-ui.png"><source src="gameplay.mp4" type="video/mp4"><span data-zh="浏览器不支持视频播放" data-en="Video not supported">浏览器不支持视频播放</span></video></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-tag" data-zh="功能矩阵" data-en="FEATURE SET">功能矩阵</div><h2 data-zh="全套功能，一个不少" data-en="Everything You Need">全套功能，一个不少</h2></div>
   <div class="features">
-    <div class="feature"><h3 data-zh="👁 玩家 ESP" data-en="👁 Player ESP">👁 玩家 ESP</h3><p data-zh="方框 / 骨骼 / 真实头部 / 名字 / 距离 / 血量，全场目标一目了然。" data-en="Boxes, skeleton, real head, name, distance and health — every target at a glance.">方框 / 骨骼 / 真实头部 / 名字 / 距离 / 血量，全场目标一目了然。</p></div>
-    <div class="feature"><h3 data-zh="🎯 内存锁定自瞄" data-en="🎯 Memory-Lock Aimbot">🎯 内存锁定自瞄</h3><p data-zh="头部锁定，6ms 延迟，无后坐力，右键触发，命中稳定。" data-en="Head lock, 6ms delay, no recoil, right-click trigger, consistent hits.">头部锁定，6ms 延迟，无后坐力，右键触发，命中稳定。</p></div>
-    <div class="feature"><h3 data-zh="📡 情报雷达" data-en="📡 Intel Radar">📡 情报雷达</h3><p data-zh="200m 范围，屏幕边缘指示，载具实时显示，掌握全场动向。" data-en="200m range, screen-edge indicators, live vehicle display — full situational awareness.">200m 范围，屏幕边缘指示，载具实时显示，掌握全场动向。</p></div>
-    <div class="feature"><h3 data-zh="📦 物品与载具 ESP" data-en="📦 Loot & Vehicle ESP">📦 物品与载具 ESP</h3><p data-zh="容器、物品价值、300m 载具标记，搜刮效率拉满。" data-en="Containers, item values, 300m vehicle markers — maximize your loot efficiency.">容器、物品价值、300m 载具标记，搜刮效率拉满。</p></div>
-    <div class="feature"><h3 data-zh="🔓 外部读写" data-en="🔓 External Read/Write">🔓 外部读写</h3><p data-zh="不侵入游戏进程，外部独立读写数据，不改游戏本体文件，稳定又干净。" data-en="Independent external data read/write without injecting into the game process — no game file modification, stable and clean.">不侵入游戏进程，外部独立读写数据，不改游戏本体文件，稳定又干净。</p></div>
-    <div class="feature"><h3 data-zh="🦠 宿主寄生" data-en="🦠 Host Parasitic">🦠 宿主寄生</h3><p data-zh="寄生于系统宿主进程运行，隐藏自身痕迹，难被检测，长期稳定在线。" data-en="Runs inside a host system process, self-hidden with minimal traces — hard to detect, stable long-term.">寄生于系统宿主进程运行，隐藏自身痕迹，难被检测，长期稳定在线。</p></div>
+    <div class="feature reveal"><div class="f-icon">👁</div><h3 data-zh="玩家 ESP" data-en="Player ESP">玩家 ESP</h3><p data-zh="方框 / 骨骼 / 真实头部 / 名字 / 距离 / 血量，全场目标一目了然。" data-en="Boxes, skeleton, real head, name, distance and health — every target at a glance.">方框 / 骨骼 / 真实头部 / 名字 / 距离 / 血量，全场目标一目了然。</p></div>
+    <div class="feature reveal"><div class="f-icon">🎯</div><h3 data-zh="内存锁定自瞄" data-en="Memory-Lock Aimbot">内存锁定自瞄</h3><p data-zh="头部锁定，6ms 延迟，无后坐力，右键触发，命中稳定。" data-en="Head lock, 6ms delay, no recoil, right-click trigger, consistent hits.">头部锁定，6ms 延迟，无后坐力，右键触发，命中稳定。</p></div>
+    <div class="feature reveal"><div class="f-icon">📡</div><h3 data-zh="情报雷达" data-en="Intel Radar">情报雷达</h3><p data-zh="200m 范围，屏幕边缘指示，载具实时显示，掌握全场动向。" data-en="200m range, screen-edge indicators, live vehicle display — full awareness.">200m 范围，屏幕边缘指示，载具实时显示，掌握全场动向。</p></div>
+    <div class="feature reveal"><div class="f-icon">📦</div><h3 data-zh="物品与载具 ESP" data-en="Loot & Vehicle ESP">物品与载具 ESP</h3><p data-zh="容器、物品价值、300m 载具标记，搜刮效率拉满。" data-en="Containers, item values, 300m vehicle markers — maximize loot efficiency.">容器、物品价值、300m 载具标记，搜刮效率拉满。</p></div>
+    <div class="feature reveal"><div class="f-icon">🔓</div><h3 data-zh="外部读写" data-en="External Read/Write">外部读写</h3><p data-zh="不侵入游戏进程，外部独立读写数据，不改游戏本体文件，稳定又干净。" data-en="External data read/write without injecting into the game process — no file modification, clean and stable.">不侵入游戏进程，外部独立读写数据，不改游戏本体文件，稳定又干净。</p></div>
+    <div class="feature reveal"><div class="f-icon">🦠</div><h3 data-zh="宿主寄生" data-en="Host Parasitic">宿主寄生</h3><p data-zh="寄生于系统宿主进程运行，隐藏自身痕迹，难被检测，长期稳定在线。" data-en="Runs inside a host system process, self-hidden with minimal traces — hard to detect, stable long-term.">寄生于系统宿主进程运行，隐藏自身痕迹，难被检测，长期稳定在线。</p></div>
   </div>
-</section>
+</div></section>
 
-<section class="container">
-  <h2 data-zh="📸 菜单与设置截图" data-en="📸 Menu & Settings Screenshots">📸 菜单与设置截图</h2>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-tag" data-zh="技术底座" data-en="ENGINEERING">技术底座</div><h2 data-zh="稳，是有道理的" data-en="Built To Last">稳，是有道理的</h2></div>
+  <div class="tech-grid">
+    <div class="tech-item reveal"><span>◆</span><p data-zh="内存读取核心 + 内置驱动，无外部模块" data-en="Memory-read core + built-in driver, no external modules">内存读取核心 + 内置驱动，无外部模块</p></div>
+    <div class="tech-item reveal"><span>◆</span><p data-zh="在线适配，游戏更新后远程同步" data-en="Online adaptation, remote sync after game updates">在线适配，游戏更新后远程同步</p></div>
+    <div class="tech-item reveal"><span>◆</span><p data-zh="一键启动，持续更新维护" data-en="One-click launch, continuous updates">一键启动，持续更新维护</p></div>
+    <div class="tech-item reveal"><span>◆</span><p data-zh="热键：F8 刷新 / HOME 菜单 / END 退出" data-en="Hotkeys: F8 refresh / HOME menu / END exit">热键：F8 刷新 / HOME 菜单 / END 退出</p></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="sec-head reveal"><div class="sec-tag" data-zh="界面一览" data-en="GALLERY">界面一览</div><h2 data-zh="菜单与实机截图" data-en="Menu & In-Game">菜单与实机截图</h2><p data-zh="点击图片查看大图" data-en="Click any image to zoom">点击图片查看大图</p></div>
   <div class="gallery">
-    <figure><img src="menu-esp.png" alt="Player ESP menu" onclick="zoom(this.src)"><figcaption data-zh="玩家 ESP 设置" data-en="Player ESP Settings">玩家 ESP 设置</figcaption></figure>
-    <figure><img src="menu-aimbot.png" alt="Aimbot settings" onclick="zoom(this.src)"><figcaption data-zh="自瞄参数配置" data-en="Aimbot Configuration">自瞄参数配置</figcaption></figure>
-    <figure><img src="menu-loot.png" alt="Loot ESP settings" onclick="zoom(this.src)"><figcaption data-zh="物品与载具 ESP" data-en="Loot & Vehicle ESP">物品与载具 ESP</figcaption></figure>
-    <figure><img src="menu-ui.png" alt="In-game view" onclick="zoom(this.src)"><figcaption data-zh="实机画面效果" data-en="In-Game View">实机画面效果</figcaption></figure>
+    <figure class="reveal"><img src="menu-esp.png" alt="Player ESP" onclick="zoom(this.src)"><figcaption data-zh="玩家 ESP 设置" data-en="Player ESP Settings">玩家 ESP 设置</figcaption></figure>
+    <figure class="reveal"><img src="menu-aimbot.png" alt="Aimbot" onclick="zoom(this.src)"><figcaption data-zh="自瞄参数配置" data-en="Aimbot Configuration">自瞄参数配置</figcaption></figure>
+    <figure class="reveal"><img src="menu-loot.png" alt="Loot ESP" onclick="zoom(this.src)"><figcaption data-zh="物品与载具 ESP" data-en="Loot & Vehicle ESP">物品与载具 ESP</figcaption></figure>
+    <figure class="reveal"><img src="menu-ui.png" alt="In-game" onclick="zoom(this.src)"><figcaption data-zh="实机画面效果" data-en="In-Game View">实机画面效果</figcaption></figure>
   </div>
-</section>
+</div></section>
 
-<section class="container">
-  <h2 data-zh="🔧 技术特点" data-en="🔧 Technical Highlights">🔧 技术特点</h2>
-  <ul class="tech">
-    <li data-zh="内存读取核心 + 内置驱动，无外部模块" data-en="Memory-read core + built-in driver, no external modules">内存读取核心 + 内置驱动，无外部模块</li>
-    <li data-zh="在线适配，游戏更新后远程同步" data-en="Online adaptation, remote sync after game updates">在线适配，游戏更新后远程同步</li>
-    <li data-zh="一键启动，持续更新维护" data-en="One-click launch, continuous updates and maintenance">一键启动，持续更新维护</li>
-    <li data-zh="热键：F8 刷新绘制 / HOME 菜单 / END 退出" data-en="Hotkeys: F8 refresh / HOME menu / END exit">热键：F8 刷新绘制 / HOME 菜单 / END 退出</li>
-  </ul>
-</section>
-
-<section class="container">
-  <div class="cta">
+<section id="contact"><div class="wrap">
+  <div class="cta reveal">
     <h2 data-zh="要玩就玩全套的，进来聊。" data-en="Go all in. Come talk.">要玩就玩全套的，进来聊。</h2>
     <p data-zh="全功能版，功能齐、版本稳、更新勤。值不值，进来自己判断。" data-en="Full version: complete features, stable builds, frequent updates. Judge for yourself.">全功能版，功能齐、版本稳、更新勤。值不值，进来自己判断。</p>
-    <a class="tg-btn" href="https://t.me/skjhpc" target="_blank" data-zh="加入 TG 频道" data-en="Join TG Channel">加入 TG 频道</a>
-    <p class="qq-line" data-zh="细节在群里聊：861978529" data-en="More details in group: 861978529">细节在群里聊：861978529</p>
+    <a class="btn btn-primary" href="https://t.me/skjhpc" target="_blank" data-zh="加入 TG 频道 →" data-en="Join TG Channel →">加入 TG 频道 →</a>
+    <div class="contact-row">
+      <div class="contact-card"><div class="k" data-zh="TG 频道" data-en="TG Channel">TG 频道</div><div class="v">https://t.me/skjhpc</div></div>
+      <div class="contact-card"><div class="k" data-zh="交流群" data-en="Chat Group">交流群</div><div class="v">861978529</div></div>
+    </div>
   </div>
-</section>
+</div></section>
 
-<footer data-zh="本项目仅供技术研究与个人学习使用，使用者需自行承担使用后果。" data-en="For technical research and personal study only. Users assume all responsibility for use.">本项目仅供技术研究与个人学习使用，使用者需自行承担使用后果。</footer>
+<footer><div class="wrap">
+  <div class="f-brand">ROB RUN</div>
+  <p data-zh="本项目仅供技术研究与个人学习使用，使用者需自行承担使用后果。" data-en="For technical research and personal study only. Users assume all responsibility.">本项目仅供技术研究与个人学习使用，使用者需自行承担使用后果。</p>
+</div></footer>
 
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')"><img id="lightbox-img" src=""></div>
 <script>
-function zoom(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('active'); }
-
-var isEN = false;
-function toggleLang() {
-  isEN = !isEN;
-  var btn = document.getElementById('langBtn');
-  btn.textContent = isEN ? '中文' : 'EN';
-  document.documentElement.lang = isEN ? 'en' : 'zh-CN';
-  document.querySelectorAll('[data-zh]').forEach(function(el) {
-    el.textContent = isEN ? el.getAttribute('data-en') : el.getAttribute('data-zh');
-  });
+function zoom(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').classList.add('active')}
+var isEN=false;
+function toggleLang(){
+  isEN=!isEN;
+  document.getElementById('langBtn').textContent=isEN?'中文':'EN';
+  document.getElementById('langBtnM').textContent=isEN?'中文':'EN';
+  document.documentElement.lang=isEN?'en':'zh-CN';
+  document.querySelectorAll('[data-zh]').forEach(function(el){el.textContent=isEN?el.getAttribute('data-en'):el.getAttribute('data-zh')});
 }
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 </script>
 </body>
 </html>
