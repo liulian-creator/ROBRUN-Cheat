@@ -25,8 +25,8 @@ ROB RUN 全功能辅助工具，适用于 GTA V 在线模式。稳定、隐蔽�
 ## 获取方式
 
 - 1 小时免费体验，零风险测试完整功能
-- Telegram：@zijieneihe
-- 支持 USDT / PayPal / elite*gold，付款后即时交付
+- TG 频道：https://t.me/skjhpc
+- 交流群：861978529
 
 ## 免责声明
 
