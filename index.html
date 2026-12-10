@@ -104,6 +104,38 @@ footer .f-brand{color:var(--txt);font-weight:800;margin-bottom:8px}
 /* ---- 滚动动画 ---- */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
 .reveal.on{opacity:1;transform:none}
+
+/* ---- 更新记录：悬浮入口 + 详情弹窗 ---- */
+.upd-float{position:fixed;right:20px;bottom:20px;z-index:60;width:270px;padding:16px 16px 14px;background:linear-gradient(150deg,rgba(19,29,46,.97),rgba(10,16,27,.97));border:1px solid rgba(57,211,255,.45);border-radius:13px;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 24px rgba(57,211,255,.12);backdrop-filter:blur(12px);cursor:pointer;transition:.25s;animation:updIn .5s ease-out}
+.upd-float:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 18px 46px rgba(0,0,0,.6),0 0 30px rgba(57,211,255,.28)}
+.upd-float.hidden{display:none}
+@keyframes updIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.upd-x{position:absolute;top:8px;right:8px;background:none;border:none;color:#5a6a82;font-size:17px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px}
+.upd-x:hover{color:var(--txt);background:var(--panel2)}
+.upd-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.upd-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:updPulse 2s infinite}
+@keyframes updPulse{70%{box-shadow:0 0 0 9px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+.upd-label{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--cyan)}
+.upd-date{font-size:11px;letter-spacing:.5px;color:#5a6a82;margin-bottom:3px}
+.upd-title{font-size:18px;font-weight:800;margin-bottom:6px;background:linear-gradient(90deg,var(--txt),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.upd-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.upd-cta{font-size:12px;font-weight:700;color:var(--cyan)}
+.upd-modal{display:none;position:fixed;inset:0;z-index:90;align-items:center;justify-content:center;padding:22px}
+.upd-modal.active{display:flex}
+.upd-mask{position:absolute;inset:0;background:rgba(2,5,10,.82);backdrop-filter:blur(8px)}
+.upd-panel{position:relative;width:min(720px,96vw);max-height:88vh;overflow-y:auto;background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid #2e3d57;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.65);padding:30px}
+.upd-close{position:absolute;top:16px;right:18px;width:32px;height:32px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.upd-close:hover{color:var(--cyan);border-color:var(--cyan)}
+.upd-eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--cyan);margin-bottom:11px}
+.upd-badge{display:inline-block;padding:5px 13px;border-radius:100px;background:rgba(57,211,255,.1);border:1px solid rgba(57,211,255,.35);color:var(--cyan);font-size:12px;font-weight:700;margin-bottom:13px}
+.upd-panel h3{font-size:28px;font-weight:850;margin-bottom:13px}
+.upd-p{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:17px}
+.upd-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;margin-bottom:22px}
+.upd-list li{position:relative;padding-left:19px;font-size:13px;color:var(--txt)}
+.upd-list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px rgba(57,211,255,.6)}
+.upd-video{border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.upd-video video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+@media(max-width:640px){.upd-float{right:12px;bottom:12px;width:calc(100vw - 24px);max-width:300px;padding:14px}.upd-panel{padding:24px 18px}.upd-panel h3{font-size:22px}.upd-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -193,6 +225,36 @@ footer .f-brand{color:var(--txt);font-weight:800;margin-bottom:8px}
 </div></footer>
 
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')"><img id="lightbox-img" src=""></div>
+
+<!-- 更新记录：悬浮入口 -->
+<div class="upd-float" id="updFloat" role="button" tabindex="0" aria-label="Open update details">
+  <button class="upd-x" id="updX" aria-label="Close">×</button>
+  <div class="upd-head"><span class="upd-dot"></span><span class="upd-label" data-zh="最新更新" data-en="LATEST UPDATE">最新更新</span></div>
+  <div class="upd-date">2026.12.10</div>
+  <div class="upd-title" data-zh="算法午后" data-en="Algorithm Afternoon">算法午后</div>
+  <div class="upd-desc" data-zh="新增「算法」后坐模式，速度平滑与弹道预测参数优化至 0.450，跟枪更稳。" data-en="New Algorithm recoil mode, speed smoothing and bullet prediction refined to 0.450.">新增「算法」后坐模式，速度平滑与弹道预测参数优化至 0.450，跟枪更稳。</div>
+  <div class="upd-cta" data-zh="查看更新与视频 →" data-en="View update & video →">查看更新与视频 →</div>
+</div>
+
+<!-- 更新记录：详情弹窗 -->
+<div class="upd-modal" id="updModal" role="dialog" aria-modal="true">
+  <div class="upd-mask" id="updMask"></div>
+  <div class="upd-panel">
+    <button class="upd-close" id="updClose" aria-label="Close">×</button>
+    <div class="upd-eyebrow" data-zh="更新记录" data-en="CHANGELOG">更新记录</div>
+    <div class="upd-badge">2026.12.10 · v1.1</div>
+    <h3 data-zh="算法午后" data-en="Algorithm Afternoon">算法午后</h3>
+    <p class="upd-p" data-zh="本次更新聚焦自瞄与后坐控制的算法层：新增「算法」后坐模式，速度平滑与弹道预测双参数细化至 0.450，压枪更稳、跟枪更贴手。情报雷达与覆盖层同步优化，长局对局更省心。" data-en="This update focuses on the aim and recoil algorithm layer: a new Algorithm recoil mode, with speed smoothing and bullet prediction refined to 0.450 for steadier recoil control and tighter tracking. The intel radar and overlay are optimized as well.">本次更新聚焦自瞄与后坐控制的算法层：新增「算法」后坐模式，速度平滑与弹道预测双参数细化至 0.450，压枪更稳、跟枪更贴手。情报雷达与覆盖层同步优化，长局对局更省心。</p>
+    <ul class="upd-list">
+      <li data-zh="新增「算法」后坐模式，支持按枪械切换" data-en="New Algorithm recoil mode, switchable per weapon">新增「算法」后坐模式，支持按枪械切换</li>
+      <li data-zh="速度平滑 / 弹道预测参数细化至 0.450" data-en="Speed smoothing / bullet prediction refined to 0.450">速度平滑 / 弹道预测参数细化至 0.450</li>
+      <li data-zh="自瞄优先真实骨骼点与右键触发联动优化" data-en="Real-bone priority and right-click trigger tuning">自瞄优先真实骨骼点与右键触发联动优化</li>
+      <li data-zh="情报雷达与覆盖层稳定性提升" data-en="Intel radar and overlay stability improvements">情报雷达与覆盖层稳定性提升</li>
+    </ul>
+    <div class="upd-video"><video controls preload="metadata" poster="algorithm-afternoon.jpg"><source src="algorithm-afternoon.mp4" type="video/mp4"></video></div>
+  </div>
+</div>
+
 <script>
 function zoom(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').classList.add('active')}
 var isEN=false;
@@ -205,6 +267,20 @@ function toggleLang(){
 }
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+/* ---- 更新记录交互 ---- */
+(function(){
+  var fl=document.getElementById('updFloat'), md=document.getElementById('updModal');
+  function openMd(){md.classList.add('active');document.body.style.overflow='hidden';}
+  function closeMd(){md.classList.remove('active');document.body.style.overflow='';}
+  fl.addEventListener('click',function(e){if(e.target.id!=='updX')openMd();});
+  fl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openMd();}});
+  document.getElementById('updX').addEventListener('click',function(e){e.stopPropagation();fl.classList.add('hidden');try{localStorage.setItem('robrun_gh_upd_hidden','1');}catch(err){}});
+  document.getElementById('updClose').addEventListener('click',closeMd);
+  document.getElementById('updMask').addEventListener('click',closeMd);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMd();document.getElementById('lightbox').classList.remove('active');}});
+  try{if(localStorage.getItem('robrun_gh_upd_hidden')==='1')fl.classList.add('hidden');}catch(err){}
+})();
 </script>
 </body>
 </html>
